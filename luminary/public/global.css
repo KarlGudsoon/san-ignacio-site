@@ -1541,6 +1541,17 @@ th.nota-semestre {
   background-color: #fdecec;
 }
 
+.icono-ayuda {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--secondarycolor);
+  border-radius: 100%;
+  color: white;
+}
+
 /* Indicador general */
 .estado-guardado {
   margin-left: auto;

@@ -18,6 +18,7 @@ if (!in_array($tabla, $tablasPermitidas, true)) {
 
 $id_matricula = (int)($_POST["id_matricula"] ?? 0);
 $matricula_ano = (int)($_POST["matricula_ano"] ?? 0);
+$matricula_observaciones = $_POST["matricula_observaciones"] ?? "";
 $nombre_estudiante = strtoupper($_POST["nombre_estudiante"] ?? "");
 $apellidos_estudiante = strtoupper($_POST["apellidos_estudiante"] ?? "");
 $fecha_nacimiento = $_POST["fecha_nacimiento"] ?? "";
@@ -63,7 +64,8 @@ $sql = "UPDATE $tabla SET
             direccion_apoderado = ?,
             telefono_apoderado = ?,
             situacion_especial_apoderado = ?,
-            matricula_ano = ?
+            matricula_ano = ?,
+            observaciones = ?
         WHERE id = ?";
 
 $stmt = $conexion->prepare($sql);
@@ -73,7 +75,7 @@ if (!$stmt) {
 }
 
 $stmt->bind_param(
-    "ssssssssisissssssssii",
+    "ssssssssisissssssssisi",
     $nombre_estudiante,
     $apellidos_estudiante,
     $fecha_nacimiento,
@@ -94,6 +96,7 @@ $stmt->bind_param(
     $telefono_apoderado,
     $situacion_especial_apoderado,
     $matricula_ano,
+    $matricula_observaciones,
     $id_matricula
 );
 

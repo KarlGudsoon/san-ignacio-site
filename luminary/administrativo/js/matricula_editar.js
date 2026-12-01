@@ -33,6 +33,7 @@ async function cargarDatosMatricula(idMatricula) {
     const matricula = data.matricula;
 
     document.querySelector('[name="matricula_ano"]').value = matricula.matricula_ano ?? "";
+    document.querySelector('[name="matricula_observaciones"]').value = matricula.observaciones ?? matricula.matricula_observaciones ?? "";
     document.querySelector('[name="nombre_estudiante"]').value = matricula.nombre_estudiante ?? "";
     document.querySelector('[name="apellidos_estudiante"]').value = matricula.apellidos_estudiante ?? "";
     document.querySelector('[name="fecha_nacimiento"]').value = matricula.fecha_nacimiento ?? "";
@@ -72,6 +73,7 @@ async function guardarCambiosMatricula() {
   formData.append("id_matricula", matriculaId);
   formData.append("tabla", tablaMatriculaActual());
   formData.append("matricula_ano", document.querySelector('[name="matricula_ano"]').value);
+  formData.append("matricula_observaciones", document.querySelector('[name="matricula_observaciones"]').value);
   formData.append("nombre_estudiante", document.querySelector('[name="nombre_estudiante"]').value);
   formData.append("apellidos_estudiante", document.querySelector('[name="apellidos_estudiante"]').value);
   formData.append("fecha_nacimiento", document.querySelector('[name="fecha_nacimiento"]').value);

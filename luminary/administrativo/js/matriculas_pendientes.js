@@ -183,6 +183,7 @@ async function cargarMatriculas(config) {
           <th>Curso</th>
           <th>Fecha de registro</th>
           <th>Año de Matrícula</th>
+          <th>Observaciones</th>
           <th class="td-central">Acciones</th>
         </tr>
       </thead>
@@ -261,6 +262,7 @@ async function cargarMatriculas(config) {
           <td>${escaparHTML(matricula.curso ?? "-")}</td>
           <td>${escaparHTML(matricula.fecha_registro ?? "-")}</td>
           <td>${escaparHTML(matricula.matricula_ano ?? "-")}</td>
+          <td>${matricula.observaciones ? `<span class="icono-ayuda" data-tippy-content="${escaparHTML(matricula.observaciones)}">?</span>` : "-"}</td>
           <td>
             ${acciones}
           </td>
@@ -269,6 +271,7 @@ async function cargarMatriculas(config) {
         tbody.appendChild(fila);
       });
     }
+
 
     buscadorInput.addEventListener("input", aplicarFiltros);
 
@@ -279,6 +282,8 @@ async function cargarMatriculas(config) {
     contenedorTabla.classList.add("contenedor-tabla");
     contenedorTabla.appendChild(tabla);
     contenedorPrincipal.appendChild(contenedorTabla);
+
+    tippy("[data-tippy-content]");
   } catch (error) {
     console.error("Error cargando matrículas:", error);
   }

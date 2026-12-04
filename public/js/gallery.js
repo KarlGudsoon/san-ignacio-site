@@ -2,6 +2,9 @@ const API = "/luminary/api/public/galeria.php";
 
 const NOMBRES = {
     L2025: "Licenciatura 2025",
+    L2026: "Licenciatura 2026",
+    L2027: "Licenciatura 2027",
+    L2028: "Licenciatura 2028",
 };
 
 const selector = document.getElementById("selector-fotos");

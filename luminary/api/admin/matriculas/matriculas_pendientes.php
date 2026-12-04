@@ -24,7 +24,7 @@ function calcularEdad($fecha_nacimiento) {
 $sqlMatriculasP = "SELECT m.*, CONCAT( c.nivel, ' ' ,c.letra) AS curso, c.nivel, c.letra
     FROM matriculas_formulario m
     LEFT JOIN cursos c ON m.curso_preferido = c.id
-    ORDER BY m.fecha_registro DESC";
+    ORDER BY m.apellidos_estudiantes DESC";
 
 $stmt = $conexion->prepare($sqlMatriculasP);
 

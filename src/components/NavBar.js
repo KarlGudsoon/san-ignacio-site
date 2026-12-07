@@ -23,7 +23,7 @@ export default function NavBar() {
       <span>Centro de Estudios San Ignacio Villa Alemana</span>
     </div>
 
-    <ul class="d-none d-md-flex">
+    <ul class="d-none d-md-flex flex-wrap">
       <li><a href="/">Inicio</a></li>
       <li><a href="/pages/estudiantes">Estudiantes</a></li>
       <li><a href="/pages/admision">Admisión</a></li>
@@ -46,5 +46,6 @@ export default function NavBar() {
       <li><a href="/#contacto">Contacto</a></li>
       <li><a class="boton-navegacion" href="/luminary/">Ingresar</a></li>
     </ul>
+    <a class="boton-navegacion navbarmobile" href="/luminary/">Ingresar</a>
   `;
 }

@@ -27,7 +27,6 @@ export default function NavBarMobile() {
         src="/assets/icons/logo-2.svg"
         alt="Logo Centro de Estudios San Ignacio"
       />
-      <span>Centro de Estudios San Ignacio Villa Alemana</span>
     </div>
     <ul class="lista-navegacion">
       <li><a href="/">Inicio</a></li>
@@ -46,6 +45,7 @@ export default function NavBarMobile() {
           <li><a href="/pages/reglamentos">Reglamentos</a></li>
           <li><a href="/pages/mision-vision">Misión y Visión</a></li>
           <li><a href="/pages/nosotros">Nosotros</a></li>
+          <li><a href="/pages/galeria">Galería</a></li>
         </ul>
       </div>
       <li><a href="/#contacto">Contacto</a></li>

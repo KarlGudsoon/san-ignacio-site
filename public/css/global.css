@@ -835,6 +835,11 @@ select::picker-icon {
   width: 100%;
 }
 
+nav .boton-navegacion {
+  margin: 0;
+  padding: 1rem 2rem;
+}
+
 .carousel-texto {
   padding: 2rem;
   margin: 0 auto;
@@ -844,10 +849,24 @@ select::picker-icon {
   padding: 1rem;
 }
 
+.navbarmobile.boton-navegacion {
+  display: none;
+}
+
 @media (max-width: 768px) {
   nav {
     gap: 1rem;
     margin: 1rem 0 1rem 0;
+    padding: 1rem 2rem;
+  }
+
+  .navbarmobile.boton-navegacion {
+    display: block;
+  }
+
+  nav .boton-navegacion {
+    margin: 0;
+    padding: 1rem 2rem;
   }
 
   nav ul {
@@ -860,5 +879,11 @@ select::picker-icon {
 
   .contenedor-datos {
     justify-content: center;
+  }
+  .contenedor-logo-nav {
+    display: none;
+  }
+  .abrir-navegacion {
+    padding: 0;
   }
 }

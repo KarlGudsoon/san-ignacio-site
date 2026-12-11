@@ -91,9 +91,10 @@
         >
           <h1>Información del proceso de admisión 2027</h1>
           <p>
-            Completa el siguiente formulario con los datos requeridos del estudiante y 
-            su apoderado. Una vez recibido, tu postulación quedará registrada para el 
-            proceso 2027 y nuestro equipo se pondrá en contacto contigo a la brevedad.
+            Completa el siguiente formulario con los datos requeridos del
+            estudiante y su apoderado. Una vez recibido, tu postulación quedará
+            registrada para el proceso 2027 y nuestro equipo se pondrá en
+            contacto contigo a la brevedad.
           </p>
           <h2>Requisitos de Matrícula:</h2>
           <ul>
@@ -299,19 +300,19 @@
               <select name="curso_preferido" id="curso_preferido" required>
                 <option disabled selected>Seleccione una opción</option>
                 <optgroup label="Jornada Mañana">
-                  <option value="1" disabled>1° Nivel A (Mañana)</option>
-                  <option value="4" disabled>2° Nivel A (Mañana)</option>
-                  <option value="5" disabled>2° Nivel B (Mañana)</option>
+                  <option value="1">1° Nivel A (1° y 2° Medio)</option>
+                  <option value="4">2° Nivel A (3° y 4° Medio)</option>
+                  <option value="5">2° Nivel B (3° y 4° Medio)</option>
                 </optgroup>
                 <optgroup label="Jornada Tarde">
-                  <option value="2">1° Nivel B (Tarde)</option>
-                  <option value="6">2° Nivel C (Tarde)</option>
-                  <option value="7">2° Nivel D (Tarde)</option>
+                  <option value="2">1° Nivel B (1° y 2° Medio)</option>
+                  <option value="6">2° Nivel C (3° y 4° Medio)</option>
+                  <option value="7">2° Nivel D (3° y 4° Medio)</option>
                 </optgroup>
                 <optgroup label="Jornada Noche">
-                  <option value="3">1° Nivel C (Noche)</option>
-                  <option value="8">2° Nivel E (Noche)</option>
-                  <option value="9">2° Nivel F (Noche)</option>
+                  <option value="3">1° Nivel C (1° y 2° Medio)</option>
+                  <option value="8">2° Nivel E (3° y 4° Medio)</option>
+                  <option value="9">2° Nivel F (3° y 4° Medio)</option>
                 </optgroup>
               </select>
             </div>
@@ -364,8 +365,29 @@
               />
             </div>
           </div>
+          <div class="d-flex gap-2 align-items-start">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="checkboxAdmision"
+            />
+            <label class="form-check-label" for="checkboxAdmision">
+              Acepto entregar los datos ingresados para que el centro de
+              estudios pueda obtener el certificado de estudios del año anterior
+              y certificado de nacimiento para completar el proceso de
+              matrícula.
+            </label>
+          </div>
 
-          <button type="submit" class="boton-navegacion">Enviar</button>
+          <button
+            type="submit"
+            class="boton-navegacion"
+            id="botonAdmision"
+            disabled
+          >
+            Enviar
+          </button>
         </form>
       </section>
       <div
@@ -394,10 +416,18 @@
               />
               <h1>Formulario realizado con éxito</h1>
               <p>
-                Formulario de matrícula realizado con éxito. Nos pondremos en contacto contigo
-                pronto para revisar matrículas y disponibilidad de cupos.
+                Formulario de matrícula realizado con éxito. Nos pondremos en
+                contacto contigo pronto para revisar matrículas y disponibilidad
+                de cupos.
               </p>
-              <p>Dudas y consultas al Whatsapp<a style="margin-left: 10px;" href="https://wa.me/+56996116669" class="link">+56996116669</a></p>
+              <p>
+                Dudas y consultas al Whatsapp<a
+                  style="margin-left: 10px"
+                  href="https://wa.me/+56996116669"
+                  class="link"
+                  >+56996116669</a
+                >
+              </p>
             </div>
           </div>
         </div>

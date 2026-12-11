@@ -426,6 +426,12 @@ nav ul li a:hover {
   margin-bottom: 0.5rem;
 }
 
+.boton-navegacion:disabled {
+  color: rgba(255, 255, 255, 0.5) !important;
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
 .contenedor-logo-nav {
   display: flex;
   align-items: center;
@@ -557,6 +563,10 @@ footer {
   outline: 1px solid rgba(0, 0, 0, 0.35);
   transition: 0.3s ease;
   color: white;
+}
+
+.form-check-input:checked {
+  background-color: var(--green) !important;
 }
 
 .form-simple input:focus,
@@ -862,6 +872,10 @@ nav .boton-navegacion {
 
   .navbarmobile.boton-navegacion {
     display: block;
+  }
+
+  .form-simple {
+    padding: 2rem 1.5rem;
   }
 
   nav .boton-navegacion {

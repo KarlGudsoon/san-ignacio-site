@@ -500,8 +500,8 @@ function actualizarBotonDisponibilidadCurso() {
   boton.dataset.cursoId = String(curso.id);
   boton.dataset.disponible = String(disponible);
   boton.textContent = disponible === 1
-    ? `Desahabilitar curso`
-    : `Habilitar curso`;
+    ? `Desahabilitar matrículas`
+    : `Habilitar matrículas`;
   if (disponible === 1) {
     boton.classList.remove("btn-afirmativo");
     boton.classList.add("btn-negativo");

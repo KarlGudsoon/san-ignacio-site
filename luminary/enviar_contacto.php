@@ -42,8 +42,9 @@ if ($tiempoTranscurrido < $tiempoMinimoSegundos) {
 $nombre = trim($_POST['nombre'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $mensaje = trim($_POST['mensaje'] ?? '');
+$telefono = trim($_POST['telefono'] ?? '');
 
-if (!$nombre || !$email || !$mensaje) {
+if (!$nombre || !$email || !$mensaje || !$telefono) {
     exit("Faltan datos en el formulario.");
 }
 
@@ -58,6 +59,7 @@ $email  = str_replace(["\r", "\n"], '', $email);
 // Escapar HTML para evitar que alguien inyecte código en el correo
 $nombreSafe = htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8');
 $emailSafe = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+$telefonoSafe = htmlspecialchars($telefono, ENT_QUOTES, 'UTF-8');
 $mensajeSafe = nl2br(htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8'));
 
 $mail = new PHPMailer(true);
@@ -95,6 +97,7 @@ try {
                 <h2>Nuevo mensaje recibido</h2>
                 <p><strong>Nombre:</strong> $nombreSafe</p>
                 <p><strong>Email:</strong> $emailSafe</p>
+                <p><strong>Teléfono:</strong> $telefonoSafe</p>
                 <p><strong>Mensaje:</strong><br>$mensajeSafe</p>
             </div>
         </div>

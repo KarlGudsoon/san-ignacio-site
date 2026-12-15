@@ -331,6 +331,12 @@ main {
   flex-direction: column;
 }
 
+.contacto .descripcion-2 form .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .contacto .descripcion-2 form input,
 .contacto .descripcion-2 form textarea {
   padding: 0.5rem 1rem;

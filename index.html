@@ -429,42 +429,50 @@
         <div class="descripcion-2">
           <form action="/luminary/enviar_contacto.php" method="POST">
             <h2>Envíanos un mensaje</h2>
-            <label for="nombre">Nombre:</label>
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              placeholder="Escriba su nombre"
-              required
-            />
-
-            <label for="email">Correo Electrónico:</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Escriba su correo electrónico"
-              required
-            />
-
-            <label for="telefono">Teléfono:</label>
-            <input
-              type="tel"
-              id="telefono"
-              name="telefono"
-              placeholder="Escriba su teléfono"
-              required
+            <div class="campo">
+              <label for="nombre">Nombre:</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escriba su nombre"
+                required
               />
+            </div>
+            
+            <div class="campo">
+              <label for="email">Correo Electrónico:</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Escriba su correo electrónico"
+                required
+              />
+            </div>
+            
+            <div class="campo">
+              <label for="telefono">Teléfono:</label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="Escriba su teléfono"
+                required
+              />
+            </div>
 
-            <label for="mensaje">Mensaje:</label>
-            <textarea
-              id="mensaje"
-              name="mensaje"
-              rows="4"
-              placeholder="Escriba su mensaje"
-              required
-            ></textarea>
-
+            <div class="campo">
+              <label for="mensaje">Mensaje:</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="4"
+                placeholder="Escriba su mensaje"
+                required
+              ></textarea>
+            </div>
+            
             <!-- HONEYPOT -->
             <div
               style="position: absolute; left: -9999px; top: -9999px"

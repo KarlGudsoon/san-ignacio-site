@@ -69,6 +69,7 @@ async function initMatriculas(config) {
   cursoMatriculaActivo = null;
 
   await cargarMatriculas(config);
+  actualizarBotonDisponibilidadCurso();
 }
 
 function escaparHTML(valor) {
@@ -119,6 +120,7 @@ function construirFiltroCursos(onCambio) {
         .forEach((otro) => otro.classList.remove("seleccionado"));
       boton.classList.add("seleccionado");
       onCambio();
+      actualizarBotonDisponibilidadCurso();
     });
 
     contenedor.appendChild(boton);
@@ -137,6 +139,8 @@ function construirFiltroCursos(onCambio) {
     solicitudPerteneceACurso(matricula, "sin-curso"),
   );
   if (haySinCurso) agregarBoton("sin-curso", "Sin curso");
+
+  actualizarBotonDisponibilidadCurso();
 }
 
 async function cargarMatriculas(config) {
@@ -269,6 +273,7 @@ async function cargarMatriculas(config) {
         `;
 
         tbody.appendChild(fila);
+        tippy("[data-tippy-content]");
       });
     }
 
@@ -278,8 +283,26 @@ async function cargarMatriculas(config) {
     construirFiltroCursos(aplicarFiltros);
     aplicarFiltros();
 
+    const headerTabla = document.createElement("div");
+    headerTabla.classList.add("header-tabla");
+    headerTabla.innerHTML = `
+      <div class="w-100 flex px-4 py-2 justify-content-between flex-align">
+        <h3 id="titulo-curso-matricula" class="m-0">Todos los cursos</h3>
+        <button id="btn-toggle-disponible-curso" class="btn-sencillo btn-negativo" disabled style="display:none;">Desactivar curso</button>
+      </div>
+    `;
+    headerTabla
+      .querySelector("#btn-toggle-disponible-curso")
+      ?.addEventListener("click", () => {
+        toggleDisponibilidadCurso();
+      });
+
     const contenedorTabla = document.createElement("div");
     contenedorTabla.classList.add("contenedor-tabla");
+
+    if (config.nueva == null) {
+      contenedorTabla.appendChild(headerTabla);
+    }
     contenedorTabla.appendChild(tabla);
     contenedorPrincipal.appendChild(contenedorTabla);
 
@@ -426,4 +449,109 @@ function generarFichaMatricula(idMatricula, estado) {
     `/luminary/api/admin/matriculas/generar_ficha_matricula.php?id=${idMatricula}&estado=${estado}`,
     "_blank",
   );
+}
+
+function obtenerCursoMatriculaActivo() {
+  if (cursoMatriculaActivo === null || cursoMatriculaActivo === "sin-curso") {
+    return null;
+  }
+  return (
+    cursosMatricula.find((curso) => Number(curso.id) === Number(cursoMatriculaActivo)) ??
+    null
+  );
+}
+
+function actualizarBotonDisponibilidadCurso() {
+  const boton = document.getElementById("btn-toggle-disponible-curso");
+  const titulo = document.getElementById("titulo-curso-matricula");
+  const curso = obtenerCursoMatriculaActivo();
+
+  if (titulo) {
+    if (cursoMatriculaActivo === null) {
+      titulo.textContent = "Todos los cursos";
+    } else if (cursoMatriculaActivo === "sin-curso") {
+      titulo.textContent = "Sin curso";
+    } else if (curso) {
+      const etiqueta = curso.letra
+        ? `${curso.curso_nivel ?? ""} ${curso.letra}`.trim()
+        : (curso.curso ?? `Curso ${curso.id}`);
+      titulo.textContent = etiqueta;
+    }
+  }
+
+  if (!boton) return;
+
+  if (!curso) {
+    boton.disabled = true;
+    boton.style.display = "none";
+    boton.textContent = "Desactivar curso";
+    delete boton.dataset.cursoId;
+    delete boton.dataset.disponible;
+    return;
+  }
+
+  const disponible = Number(curso.disponible) === 1 ? 1 : 0;
+  const etiqueta = curso.letra
+    ? `${curso.curso_nivel ?? ""} ${curso.letra}`.trim()
+    : (curso.curso ?? `Curso ${curso.id}`);
+
+  boton.disabled = false;
+  boton.style.display = "";
+  boton.dataset.cursoId = String(curso.id);
+  boton.dataset.disponible = String(disponible);
+  boton.textContent = disponible === 1
+    ? `Desahabilitar curso`
+    : `Habilitar curso`;
+  if (disponible === 1) {
+    boton.classList.remove("btn-afirmativo");
+    boton.classList.add("btn-negativo");
+  } else {
+    boton.classList.remove("btn-negativo");
+    boton.classList.add("btn-afirmativo");
+  }
+}
+
+async function toggleDisponibilidadCurso() {
+  const boton = document.getElementById("btn-toggle-disponible-curso");
+  const curso = obtenerCursoMatriculaActivo();
+
+  if (!boton || !curso) {
+    mostrarMensaje("Selecciona un curso", "red");
+    return;
+  }
+
+  const disponibleActual = Number(curso.disponible) === 1 ? 1 : 0;
+  const nuevoDisponible = disponibleActual === 1 ? 0 : 1;
+  const etiqueta = curso.letra
+    ? `${curso.curso_nivel ?? ""} ${curso.letra}`.trim()
+    : (curso.curso ?? `Curso ${curso.id}`);
+  const accion = nuevoDisponible === 0 ? "desactivar" : "activar";
+
+  if (!confirm(`¿Seguro que deseas ${accion} ${etiqueta}?`)) {
+    return;
+  }
+
+  try {
+    const formData = new FormData();
+    formData.append("id", curso.id);
+    formData.append("disponible", String(nuevoDisponible));
+
+    const res = await fetch("/luminary/api/admin/cursos/curso_disponibilidad.php", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      curso.disponible = nuevoDisponible;
+      actualizarBotonDisponibilidadCurso();
+      mostrarMensaje(data.message ?? "Disponibilidad actualizada", "green");
+    } else {
+      mostrarMensaje(data.message ?? "No se pudo actualizar la disponibilidad", "red");
+    }
+  } catch (error) {
+    console.error("Error al cambiar disponibilidad del curso:", error);
+    mostrarMensaje("Error al cambiar disponibilidad del curso", "red");
+  }
 }

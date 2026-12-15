@@ -47,6 +47,7 @@ $columnas = [
     "situacion_especial_apoderado",
     "fecha_registro",
     "estado",
+    "observaciones",
 ];
 
 $conexion->begin_transaction();
@@ -118,6 +119,7 @@ try {
     $situacion_especial_apoderado = (string)($origen["situacion_especial_apoderado"] ?? "");
     $fecha_registro = (string)($origen["fecha_registro"] ?? date("Y-m-d H:i:s"));
     $estado = $estado_origen !== "" ? $estado_origen : "Pendiente";
+    $observaciones = (string)($origen["observaciones"] ?? "");
 
     $sqlInsert = "INSERT INTO matriculas_proximo_anio (
             matricula_ano,
@@ -142,8 +144,9 @@ try {
             telefono_apoderado,
             situacion_especial_apoderado,
             fecha_registro,
-            estado
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            estado,
+            observaciones
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     $stmtInsert = $conexion->prepare($sqlInsert);
 
@@ -152,7 +155,7 @@ try {
     }
 
     $stmtInsert->bind_param(
-        "issssssssississssssssss",
+        "issssssssississsssssssss",
         $matricula_ano,
         $nombre_estudiante,
         $apellidos_estudiante,
@@ -175,7 +178,8 @@ try {
         $telefono_apoderado,
         $situacion_especial_apoderado,
         $fecha_registro,
-        $estado
+        $estado,
+        $observaciones
     );
 
     if (!$stmtInsert->execute()) {

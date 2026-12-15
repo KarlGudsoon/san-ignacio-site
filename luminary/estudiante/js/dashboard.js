@@ -95,7 +95,7 @@ async function initInicio() {
 
     cargarPromedioGeneral();
 
-    cargarVistaPromedioAnual(data.nombre);
+    cargarMensajeFinal(data.nombre);
 
     const jornadas = {
       1: "Mañana",
@@ -242,6 +242,7 @@ function mostrarInformacion({
   tipo = "white",
   complemento = "",
   tabla = null,
+  enlace = null,
 } = {}) {
   const contenedor = document.getElementById("informaciones");
   const contenido = contenedor?.querySelector(".modal-content");
@@ -291,8 +292,18 @@ function mostrarInformacion({
     const importanteModal = document.createElement("strong");
     importanteModal.className = `text-${tipo}`;
     importanteModal.textContent = importante;
+    importanteModal.classList.add ("mb-2");
     cuerpo.appendChild(importanteModal);
   }
+
+  if (enlace) {
+      const enlaceModal = document.createElement("a");
+      enlaceModal.href = enlace;
+      enlaceModal.target = "_blank";
+      enlaceModal.textContent = "Ver certificado";
+      enlaceModal.className = "btn btn-success";
+      cuerpo.appendChild(enlaceModal);
+    }
 
   if (tabla) {
     const tablaModal = document.createElement("div");
@@ -319,6 +330,8 @@ function mostrarInformacion({
       fila.appendChild(promedioCelda);
       tablaModal.appendChild(fila);
     });
+
+    
     cuerpo.appendChild(tablaModal);
   }
 
@@ -423,4 +436,16 @@ async function cargarPendientes() {
   } catch (error) {
     console.error("Error cargando notas pendientes:", error);
   }
+}
+
+async function cargarMensajeFinal(nombre) {
+  mostrarInformacion({
+        titulo: `¡Hola, ${capitalizarPalabras(nombre)}!`,
+        mensaje:
+          "Te invitamos a obtener su certificado anual de estudio u otro documento requerido en certificados.mineduc.cl con su RUT, fecha de nacimiento y número de carnet",
+        tipo: "white",
+        importante:
+          "Si ves esta información, es por que estas al día con tus evaluaciones.",
+        enlace: "https://certificados.mineduc.cl/",
+      });
 }

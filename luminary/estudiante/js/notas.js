@@ -12,7 +12,7 @@ async function initNotas() {
     console.error("Error cargando notas:", error);
   }
 
-  cargarVistaPromedioAnual();
+  cargarMensajeFinal();
 
   const btnInformeSemestral = document.querySelectorAll(
     ".informe-notas-semestral",

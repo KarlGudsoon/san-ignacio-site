@@ -998,10 +998,10 @@ main button:active {
   background-color: #126abd;
   position: sticky;
   top: 0;
+  z-index: 999;
   gap: 0.5rem;
   color: white;
   display: flex;
-  justify-content: space-around;
 }
 
 .header-tabla span {

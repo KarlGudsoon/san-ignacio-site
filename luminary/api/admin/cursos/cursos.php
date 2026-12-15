@@ -17,7 +17,8 @@ $sql = "SELECT
             c.nivel AS curso_nivel,
             c.letra,
             CONCAT(c.nivel, ' Nivel ',c.letra) AS curso,
-            c.jornada
+            c.jornada,
+            c.disponible
         FROM cursos c";
 
 $stmt = $conexion->prepare($sql);
@@ -28,6 +29,8 @@ $result = $stmt->get_result();
 $cursos = [];
 
 while ($row = $result->fetch_assoc()) {
+    $row["id"] = (int)$row["id"];
+    $row["disponible"] = (int)$row["disponible"];
     $cursos[] = $row;
 }
 
